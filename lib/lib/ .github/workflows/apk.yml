@@ -1,0 +1,26 @@
+name: Buat APK
+on:
+  workflow_dispatch:
+  jobs:
+    apk:
+        runs-on: ubuntu-latest
+            steps:
+                  - uses: actions/checkout@v4
+                        - uses: actions/setup-java@v4
+                                with:
+                                          distribution: temurin
+                                                    java-version: '17'
+                                                          - uses: subosito/flutter-action@v2
+                                                                  with:
+                                                                            channel: stable
+                                                                                  - run: flutter create --platforms=android --org com.cukuronline --project-name cukur_online app
+                                                                                        - run: cp lib/*.dart app/lib/
+                                                                                              - run: flutter pub add firebase_core firebase_auth cloud_firestore
+                                                                                                      working-directory: app
+                                                                                                            - run: flutter build apk --release
+                                                                                                                    working-directory: app
+                                                                                                                          - uses: actions/upload-artifact@v4
+                                                                                                                                  with:
+                                                                                                                                            name: cukur-online-apk
+                                                                                                                                                      path: app/build/app/outputs/flutter-apk/app-release.apk
+                                                                                                                                                      
